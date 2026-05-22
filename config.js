@@ -3,7 +3,7 @@
 // mean publishing this key here is safe — no other origin can use it, and it
 // can't be used to access any other Google API. The actual file access uses
 // the user's OAuth token, fetched from the extension over the bridge.
-window.PICKER_API_KEY = "AIzaSy...REPLACE_ME";
+window.PICKER_API_KEY = "AIzaSyAxzAyNpcgvkLEEEUEn4T9N08_gksdpUmo";
 
 // Name the picker pre-filters to. Must match BACKUP_FILE_NAME in
 // solekey-extension/src/lib/crypto/constants.ts.
