@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SoleKey — Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --fg: #1c1b1f;
+    --muted: #6b6b6b;
+    --bg: #ffffff;
+    --bg-muted: #f6f7f6;
+    --border: #e0e0e0;
+    --accent: #6e8478;
+    --warn-bg: #fef6e6;
+    --warn-fg: #5a4314;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6e1e5;
+      --muted: #a0a0a0;
+      --bg: #1c1b1f;
+      --bg-muted: #2a2a2e;
+      --border: #3a3a3a;
+      --accent: #b1c2b6;
+      --warn-bg: #3a2f15;
+      --warn-fg: #f5e0a6;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.9rem;
+    letter-spacing: -0.01em;
+  }
+  .updated {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 32px;
+  }
+  h2 {
+    margin: 40px 0 8px;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  h3 {
+    margin: 24px 0 6px;
+    font-size: 1.05rem;
+  }
+  p, ul, ol { margin: 8px 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+    background: var(--bg-muted);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  a { color: var(--accent); }
+  .summary {
+    background: var(--bg-muted);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0 28px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--bg-muted); font-weight: 600; }
+  .warn {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>SoleKey — Privacy Policy</h1>
+<p class="updated">Last updated: 22 May 2026</p>
+
+<div class="summary">
+  <strong>Summary.</strong> SoleKey is built so that nobody — including the
+  developer — can read your passwords. Your vault is encrypted on your device
+  with your PIN, which we never store and never transmit. Your encrypted vault
+  optionally backs up to <em>your own</em> Google Drive; we never see it.
+  The Android app sends anonymous usage analytics to Mixpanel that contain
+  no vault contents and no personally identifying account information.
+  The Chrome extension sends no analytics at all.
+</div>
+
+<p>This policy covers two related products:</p>
+<ul>
+  <li><strong>SoleKey for Android</strong> — the password manager app distributed via the Google Play Store.</li>
+  <li><strong>SoleKey for web</strong> — the read-only Chrome extension distributed via the Chrome Web Store.</li>
+</ul>
+<p>Both share the same encrypted vault format and the same PIN-based encryption scheme. The Android app is where you create, edit, and delete entries; the Chrome extension only reads. Each section below notes which product it applies to.</p>
+
+<h2>1. The principle</h2>
+<p>SoleKey has no servers we control. We do not operate any backend that stores, processes, or proxies your passwords, your PIN, or your vault. If you forget your PIN, your data is gone forever — by design, because we have no copy and no recovery mechanism.</p>
+
+<h2>2. Data SoleKey handles</h2>
+
+<h3>Your vault contents (passwords, usernames, notes, credit cards, TOTP secrets)</h3>
+<p><em>Android and web.</em></p>
+<ul>
+  <li>Created and stored locally on your Android device as an encrypted SQLite database. Encrypted with AES-256 using a key derived from your PIN. Plaintext entries are never written to disk.</li>
+  <li>If you enable Google Drive backup in the Android app, the same encrypted file is uploaded to your own Google Drive. The file is encrypted before upload; Google Drive — and we — see only ciphertext.</li>
+  <li>The Chrome extension downloads that encrypted file from your Drive (and only that one file — see §5), decrypts it locally in browser memory using the same PIN, and displays the result while you are viewing it. Nothing is written to disk in the browser.</li>
+  <li>Decrypted entries live only in active app memory while the app or popup is open, plus on the system clipboard if you copy a value.</li>
+</ul>
+
+<h3>Your PIN</h3>
+<p><em>Android and web.</em></p>
+<ul>
+  <li>Never written to disk. Never transmitted off the device.</li>
+  <li>Held in app memory only long enough to derive the AES key, and then in derived-key form for the unlocked session.</li>
+  <li>Cleared on app lock, sign-out, auto-lock, or process restart.</li>
+  <li>There is no PIN reset, recovery email, security question, or backdoor.</li>
+</ul>
+
+<h3>Biometric data (fingerprint / face unlock)</h3>
+<p><em>Android only.</em></p>
+<ul>
+  <li>If you enable biometric unlock, your biometric template stays inside your device's secure hardware (Android Keystore / BiometricPrompt). SoleKey never sees, copies, transmits, or stores it.</li>
+  <li>What SoleKey stores in Keystore is a hardware-bound key that wraps the encryption key the same way your PIN does. Removing or changing your enrolled biometric on the device invalidates this key, and you fall back to PIN entry.</li>
+</ul>
+
+<h3>OAuth tokens (Google Drive)</h3>
+<p><em>Android and web.</em></p>
+<ul>
+  <li>Managed by the OS-provided OAuth client (Android <code>AccountManager</code> / Chrome <code>chrome.identity</code> API). The refresh token never enters SoleKey's process; only short-lived access tokens cross the API boundary, and only long enough to make a Drive request.</li>
+  <li>You can revoke at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+</ul>
+
+<h3>Device and usage information (analytics)</h3>
+<p><em>Android only. The Chrome extension contains no analytics, no telemetry, and no third-party scripts.</em></p>
+<p>The Android app uses Mixpanel to collect anonymous product-usage analytics. The events tell us things like "a user reached the PIN setup screen" or "a backup completed successfully" so we can find broken flows and prioritize improvements. Specifically, Mixpanel receives:</p>
+<ul>
+  <li>An anonymous device-scoped identifier generated locally by Mixpanel. It is not linked to your Google account, your email, or your name.</li>
+  <li>Coarse device information: manufacturer, model, OS version, screen size, carrier, language, time zone, and approximate location (country / region / city) derived by Mixpanel from your IP address.</li>
+  <li>Event names and screen names — e.g. "secret_added", "backup_completed", "pin_setup_completed", "validation_failed", along with non-sensitive context for the event such as which screen it happened on or how long the action took.</li>
+</ul>
+<p><strong>What Mixpanel never receives:</strong></p>
+<ul>
+  <li>Your PIN or anything derived from it.</li>
+  <li>Any vault contents — names of stored secrets, usernames, passwords, notes, card numbers, TOTP secrets, or hashes thereof.</li>
+  <li>Your Google account email, Google account ID, or any contact information.</li>
+  <li>Precise location.</li>
+</ul>
+<p>Mixpanel's own privacy policy: <a href="https://mixpanel.com/legal/privacy-policy/">mixpanel.com/legal/privacy-policy/</a>.</p>
+
+<h3>Password-breach checks</h3>
+<p><em>Android only.</em></p>
+<p>The "Check Breaches" and "Password Health" features use the <a href="https://haveibeenpwned.com/Passwords">Have I Been Pwned (HIBP)</a> Pwned Passwords API with the <em>k-anonymity</em> protocol:</p>
+<ol>
+  <li>SoleKey computes a SHA-1 hash of each password locally on your device.</li>
+  <li>It sends only the first 5 hexadecimal characters of that hash to <code>api.pwnedpasswords.com</code>.</li>
+  <li>HIBP responds with a list of all hash suffixes (~500 candidates) sharing that 5-character prefix.</li>
+  <li>SoleKey checks locally whether any returned suffix completes one of your hashes.</li>
+</ol>
+<p>This means HIBP cannot determine which of your passwords (if any) it just checked, and your passwords never leave the device in plaintext or as a complete hash. This is the same technique used by major browsers' password-leak checks.</p>
+<p>HIBP's privacy policy: <a href="https://haveibeenpwned.com/Privacy">haveibeenpwned.com/Privacy</a>.</p>
+
+<h3>Camera (QR code scanning)</h3>
+<p><em>Android only.</em></p>
+<p>The Android app uses the camera to scan TOTP QR codes when you add a one-time-password secret. Camera frames are processed locally on your device by Android's <code>BarcodeScanner</code> APIs and discarded immediately; nothing is recorded, transmitted, or saved to your gallery.</p>
+
+<h3>In-app purchases (Plus subscription)</h3>
+<p><em>Android only.</em></p>
+<p>If you purchase a subscription, the transaction is handled entirely by the Google Play Billing Library. SoleKey does not see your payment method, billing address, or full transaction details. Google sends SoleKey a purchase token that we verify locally to determine your entitlement. Subscription status is stored locally on your device.</p>
+<p>Google Play's privacy notice for billing: <a href="https://play.google.com/about/play-terms/">play.google.com/about/play-terms/</a>.</p>
+
+<h3>Clipboard</h3>
+<p><em>Android and web.</em></p>
+<p>When you tap "copy" on a password or TOTP code, SoleKey writes it to your system clipboard. We cannot control what happens to it after that — other apps with clipboard access, clipboard-sync features (Windows Cloud Clipboard, Apple Universal Clipboard, etc.), or anyone with physical access to your device may read it. SoleKey attempts to clear copied values after a short timer when feasible, but cannot guarantee removal once the value has been pasted, synced, or cached elsewhere.</p>
+
+<h3>Autofill</h3>
+<p><em>Android only.</em></p>
+<p>If you enable SoleKey as your Android Autofill service, the OS asks SoleKey for credentials when you focus a username/password field in another app or website. SoleKey decrypts the relevant entry on-device and offers it to the requesting field. No autofill data is sent to any server, and SoleKey does not log which apps requested autofill.</p>
+
+<h2>3. Where data goes</h2>
+<p>The complete list of network destinations and what they receive:</p>
+<table>
+  <thead>
+    <tr><th>Destination</th><th>Product</th><th>What is sent</th><th>Why</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>www.googleapis.com</code> (Google Drive API)</td>
+      <td>Android &amp; web</td>
+      <td>Encrypted vault bytes (upload/download), file metadata, OAuth access token</td>
+      <td>Sync the encrypted backup to/from your own Drive</td>
+    </tr>
+    <tr>
+      <td><code>oauth2.googleapis.com</code></td>
+      <td>Android &amp; web</td>
+      <td>OAuth access token to be revoked (only when you choose "sign in with different account")</td>
+      <td>Invalidate the previous account's grant</td>
+    </tr>
+    <tr>
+      <td><code>api.pwnedpasswords.com</code></td>
+      <td>Android only</td>
+      <td>First 5 hex characters of each password's SHA-1 hash</td>
+      <td>Breach checking via k-anonymity</td>
+    </tr>
+    <tr>
+      <td><code>api.mixpanel.com</code></td>
+      <td>Android only</td>
+      <td>Anonymous event + device data described in §2 above</td>
+      <td>Product analytics</td>
+    </tr>
+    <tr>
+      <td><code>play.google.com</code> / <code>android.com</code></td>
+      <td>Android only</td>
+      <td>Play Billing transactions (handled by Google's library, not by SoleKey directly)</td>
+      <td>Plus subscription purchases</td>
+    </tr>
+    <tr>
+      <td><code>reflections-dreams.github.io</code></td>
+      <td>Web only</td>
+      <td>No vault data. The hosted Google Picker page receives only the OAuth token (passed via Chrome's internal extension messaging, not over the public network) so the user can select their backup file.</td>
+      <td>First-time setup of the Chrome extension</td>
+    </tr>
+    <tr>
+      <td><code>apis.google.com</code></td>
+      <td>Web only</td>
+      <td>Standard Google Picker JS library load + Picker session traffic. The session uses your own OAuth token to show your own Drive contents.</td>
+      <td>Render Google Picker on the setup page</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. What SoleKey does NOT do</h2>
+<ul>
+  <li>Does not have a backend operated by the developer. No accounts, no servers, no proxies, no logs.</li>
+  <li>Does not transmit your PIN, your decrypted vault, your decrypted secrets, or any cryptographic key off your device.</li>
+  <li>Does not sell or share any data with advertisers, data brokers, or marketing partners.</li>
+  <li>Does not display ads.</li>
+  <li>Does not track web browsing, monitor app usage on your device, or read other apps' data.</li>
+  <li>Does not collect biometric data, contacts, call logs, SMS, calendar, photos, files, or precise location.</li>
+  <li>The Chrome extension does not embed analytics, error reporting, or any third-party scripts in the extension code itself.</li>
+</ul>
+
+<h2>5. Specific permissions explained</h2>
+
+<h3>Android permissions</h3>
+<table>
+  <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>INTERNET</code></td><td>Drive backup, HIBP breach check, Mixpanel analytics, Play Billing.</td></tr>
+    <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>Allows Mixpanel to batch events when offline and send them when connectivity returns.</td></tr>
+    <tr><td><code>USE_BIOMETRIC</code></td><td>Optional biometric unlock instead of PIN entry, using Android's BiometricPrompt API.</td></tr>
+    <tr><td><code>CAMERA</code></td><td>QR-code scanning when adding a TOTP secret. Optional; declined cameras simply hide the QR option.</td></tr>
+    <tr><td><code>com.android.vending.BILLING</code></td><td>Required by Google Play Billing for the optional Plus subscription.</td></tr>
+    <tr><td><code>WRITE_EXTERNAL_STORAGE</code> (Android 9 and below only)</td><td>Allows the "Export Secrets" feature to save an encrypted export file to the device's shared storage on legacy Android versions. On Android 10+ scoped storage is used and this permission is not requested.</td></tr>
+  </tbody>
+</table>
+
+<h3>Chrome extension permissions</h3>
+<table>
+  <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>identity</code></td><td>Call <code>chrome.identity.getAuthToken</code> to obtain a Google Drive OAuth token.</td></tr>
+    <tr><td><code>storage</code></td><td>Persist the user-selected Drive file ID so the extension finds the right file on subsequent opens. No vault contents are stored.</td></tr>
+    <tr><td><code>alarms</code></td><td>Schedule the auto-lock timer that wipes the decryption key after inactivity.</td></tr>
+    <tr><td><code>host_permissions</code>: <code>https://www.googleapis.com/*</code></td><td>Authenticated REST calls to Google Drive v3 to download the encrypted backup and read its metadata.</td></tr>
+    <tr><td><code>externally_connectable</code>: <code>https://reflections-dreams.github.io/*</code></td><td>Allow the hosted file-picker page to send the chosen file ID back to the extension over Chrome's internal extension messaging. Cannot be used to exfiltrate any other data.</td></tr>
+    <tr><td>OAuth scope <code>drive.file</code></td><td>Read access to the single backup file the user picks via Google Picker. Does not grant access to any other file in the user's Drive.</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Data retention</h2>
+<ul>
+  <li><strong>On your device:</strong> the encrypted vault persists until you uninstall the Android app or explicitly delete the file. The Chrome extension keeps only the picked Drive file ID locally; uninstalling the extension or clicking "Sign out" removes it.</li>
+  <li><strong>On your Google Drive:</strong> the encrypted backup persists until you delete it from your own Drive. SoleKey has no access to delete it on your behalf beyond the file you selected (web) or the file the app uploaded (Android).</li>
+  <li><strong>Mixpanel:</strong> events are retained per Mixpanel's standard retention (presently five years for free-tier projects). The data does not include any direct identifier; deletion requests for a specific device identifier can be made via the contact below.</li>
+  <li><strong>HIBP, Google Drive, Play Billing:</strong> retention is governed by those providers' own policies, linked above.</li>
+</ul>
+
+<h2>7. Your rights and choices</h2>
+<ul>
+  <li><strong>Disable Drive backup</strong> at any time in the Android app's "Backup &amp; Sync" settings. Existing backups stay in your Drive until you delete them from <code>drive.google.com</code>.</li>
+  <li><strong>Revoke Google access</strong> for either product at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. The next time you sign in, you will be re-prompted for consent.</li>
+  <li><strong>Opt out of analytics:</strong> the Android app provides a toggle in Settings → Privacy to disable Mixpanel event sending. Existing events sent prior to the toggle cannot be retroactively withdrawn except by request to the address below.</li>
+  <li><strong>Delete everything:</strong> uninstalling the Android app removes the local vault and analytics identifier. Uninstalling the Chrome extension removes the stored file ID. Deleting the encrypted backup from your Drive removes the cloud copy.</li>
+  <li><strong>GDPR / CCPA data requests:</strong> because SoleKey does not link Mixpanel events to a real-world identity, we typically cannot identify "your" data without you providing your Mixpanel <code>distinct_id</code> (visible in the Android app's About → Diagnostics screen). Once provided, we can request Mixpanel to delete events associated with that ID.</li>
+</ul>
+
+<h2>8. Children</h2>
+<p>SoleKey is not designed for, marketed to, or intended for use by children under 13. We do not knowingly collect data from children.</p>
+
+<h2>9. Changes to this policy</h2>
+<p>If we change this policy in a way that meaningfully affects what data we collect or how we use it, we will update the "Last updated" date at the top and announce the change in the next app or extension release. Continued use after the change constitutes acceptance.</p>
+
+<h2>10. Contact</h2>
+<p>Open an issue on the project's GitHub repository, or email
+<a href="mailto:reflections.dreams.memories@gmail.com">reflections.dreams.memories@gmail.com</a>.
+The fastest channel for security reports (please disclose responsibly) is the same email with subject line beginning <code>[SECURITY]</code>.</p>
+
+<hr style="margin-top:48px;border:none;border-top:1px solid var(--border);">
+<p class="updated" style="margin-top:24px;">SoleKey is an independent project. Google, Mixpanel, and Have I Been Pwned are mentioned only as third-party services whose APIs SoleKey uses; they are trademarks of their respective owners.</p>
+
+</main>
+</body>
+</html>

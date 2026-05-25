@@ -30,7 +30,13 @@ window only during first-time file picking.
 2. Credentials → Create credentials → API key. Copy the key.
 3. Edit the key:
    - **Application restrictions** → HTTP referrers (websites). Add
-     `https://<your-username>.github.io/solekey-picker/*`.
+     `https://<your-username>.github.io/*` (origin-only wildcard). **Do NOT
+     include the `/solekey-picker/` path** — Chrome's default referrer
+     policy (`strict-origin-when-cross-origin`) strips the path when Picker's
+     iframe calls back to Google, so a path-scoped restriction will reject
+     every request with "The API developer key is invalid." The origin-level
+     wildcard is still safe because each GitHub Pages user has their own
+     subdomain.
    - **API restrictions** → restrict to "Google Picker API" only.
 
 ### 2. Repo
