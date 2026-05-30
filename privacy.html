@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SoleKey — Privacy Policy</title>
+<title>SoleKey - Privacy Policy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root {
@@ -106,28 +106,28 @@
 <body>
 <main>
 
-<h1>SoleKey — Privacy Policy</h1>
-<p class="updated">Last updated: 22 May 2026</p>
+<h1>SoleKey - Privacy Policy</h1>
+<p class="updated">Last updated: 30 May 2026</p>
 
 <div class="summary">
-  <strong>Summary.</strong> SoleKey is built so that nobody — including the
-  developer — can read your passwords. Your vault is encrypted on your device
+  <strong>Summary.</strong> SoleKey is built so that nobody - including the
+  developer - can read your passwords. Your vault is encrypted on your device
   with your PIN, which we never store and never transmit. Your encrypted vault
   optionally backs up to <em>your own</em> Google Drive; we never see it.
-  The Android app sends anonymous usage analytics to Mixpanel that contain
-  no vault contents and no personally identifying account information.
-  The Chrome extension sends no analytics at all.
+  Both the Android app and the Chrome extension send anonymous usage
+  analytics to Mixpanel - event names only, no vault contents and no
+  account identifiers. Either can be opted out of in-app.
 </div>
 
 <p>This policy covers two related products:</p>
 <ul>
-  <li><strong>SoleKey for Android</strong> — the password manager app distributed via the Google Play Store.</li>
-  <li><strong>SoleKey for web</strong> — the read-only Chrome extension distributed via the Chrome Web Store.</li>
+  <li><strong>SoleKey for Android</strong> - the password manager app distributed via the Google Play Store.</li>
+  <li><strong>SoleKey for web</strong> - the read-only Chrome extension distributed via the Chrome Web Store.</li>
 </ul>
 <p>Both share the same encrypted vault format and the same PIN-based encryption scheme. The Android app is where you create, edit, and delete entries; the Chrome extension only reads. Each section below notes which product it applies to.</p>
 
 <h2>1. The principle</h2>
-<p>SoleKey has no servers we control. We do not operate any backend that stores, processes, or proxies your passwords, your PIN, or your vault. If you forget your PIN, your data is gone forever — by design, because we have no copy and no recovery mechanism.</p>
+<p>SoleKey has no servers we control. We do not operate any backend that stores, processes, or proxies your passwords, your PIN, or your vault. If you forget your PIN, your data is gone forever - by design, because we have no copy and no recovery mechanism.</p>
 
 <h2>2. Data SoleKey handles</h2>
 
@@ -135,8 +135,8 @@
 <p><em>Android and web.</em></p>
 <ul>
   <li>Created and stored locally on your Android device as an encrypted SQLite database. Encrypted with AES-256 using a key derived from your PIN. Plaintext entries are never written to disk.</li>
-  <li>If you enable Google Drive backup in the Android app, the same encrypted file is uploaded to your own Google Drive. The file is encrypted before upload; Google Drive — and we — see only ciphertext.</li>
-  <li>The Chrome extension downloads that encrypted file from your Drive (and only that one file — see §5), decrypts it locally in browser memory using the same PIN, and displays the result while you are viewing it. Nothing is written to disk in the browser.</li>
+  <li>If you enable Google Drive backup in the Android app, the same encrypted file is uploaded to your own Google Drive. The file is encrypted before upload; Google Drive - and we - see only ciphertext.</li>
+  <li>The Chrome extension downloads that encrypted file from your Drive (and only that one file - see §5), decrypts it locally in browser memory using the same PIN, and displays the result while you are viewing it. Nothing is written to disk in the browser.</li>
   <li>Decrypted entries live only in active app memory while the app or popup is open, plus on the system clipboard if you copy a value.</li>
 </ul>
 
@@ -164,20 +164,21 @@
 </ul>
 
 <h3>Device and usage information (analytics)</h3>
-<p><em>Android only. The Chrome extension contains no analytics, no telemetry, and no third-party scripts.</em></p>
-<p>The Android app uses Mixpanel to collect anonymous product-usage analytics. The events tell us things like "a user reached the PIN setup screen" or "a backup completed successfully" so we can find broken flows and prioritize improvements. Specifically, Mixpanel receives:</p>
+<p><em>Android and web.</em></p>
+<p>Both the Android app and the Chrome extension use Mixpanel to collect anonymous product-usage analytics. The events tell us things like "a user reached the PIN setup screen" or "a backup completed successfully" so we can find broken flows and prioritize improvements. Both clients send to the same Mixpanel project; a <code>platform</code> property on every event distinguishes <code>android</code> from <code>extension</code>. Specifically, Mixpanel receives:</p>
 <ul>
-  <li>An anonymous device-scoped identifier generated locally by Mixpanel. It is not linked to your Google account, your email, or your name.</li>
-  <li>Coarse device information: manufacturer, model, OS version, screen size, carrier, language, time zone, and approximate location (country / region / city) derived by Mixpanel from your IP address.</li>
-  <li>Event names and screen names — e.g. "secret_added", "backup_completed", "pin_setup_completed", "validation_failed", along with non-sensitive context for the event such as which screen it happened on or how long the action took.</li>
+  <li>An anonymous identifier (<code>distinct_id</code>) - on Android, generated locally by the Mixpanel SDK; in the Chrome extension, a UUID we generate locally on first launch and store only in <code>chrome.storage.local</code>. It is not linked to your Google account, your email, or your name.</li>
+  <li>Coarse device information: on Android, manufacturer, model, OS version, screen size, carrier, language, time zone. In the extension, only the extension version and that the browser is Chrome. Mixpanel may derive an approximate location (country / region / city) from the request IP unless we suppress it; we send the <code>ip=0</code> flag from the extension to disable that.</li>
+  <li>Event names - e.g. <code>ENTER_PIN_SUCCESS</code>, <code>VAULT_OPENED</code>, <code>COPY_TO_CLIP_BOARD_CLICKED</code> (with a label like "Username" or "TOTP" - never the value), <code>SECRET_OPENED</code> (with the type - login vs card - and whether it has a TOTP, never the name).</li>
 </ul>
 <p><strong>What Mixpanel never receives:</strong></p>
 <ul>
   <li>Your PIN or anything derived from it.</li>
-  <li>Any vault contents — names of stored secrets, usernames, passwords, notes, card numbers, TOTP secrets, or hashes thereof.</li>
+  <li>Any vault contents - names of stored secrets, usernames, passwords, notes, card numbers, TOTP secrets, or hashes thereof.</li>
   <li>Your Google account email, Google account ID, or any contact information.</li>
   <li>Precise location.</li>
 </ul>
+<p>You can opt out at any time: in the Android app via Settings → Privacy, in the Chrome extension via the "Anonymous usage analytics: on · Turn off" link at the bottom of the sign-in screen. The opt-out persists on the device and applies to all future events until you toggle it back on.</p>
 <p>Mixpanel's own privacy policy: <a href="https://mixpanel.com/legal/privacy-policy/">mixpanel.com/legal/privacy-policy/</a>.</p>
 
 <h3>Password-breach checks</h3>
@@ -203,7 +204,7 @@
 
 <h3>Clipboard</h3>
 <p><em>Android and web.</em></p>
-<p>When you tap "copy" on a password or TOTP code, SoleKey writes it to your system clipboard. We cannot control what happens to it after that — other apps with clipboard access, clipboard-sync features (Windows Cloud Clipboard, Apple Universal Clipboard, etc.), or anyone with physical access to your device may read it. SoleKey attempts to clear copied values after a short timer when feasible, but cannot guarantee removal once the value has been pasted, synced, or cached elsewhere.</p>
+<p>When you tap "copy" on a password or TOTP code, SoleKey writes it to your system clipboard. We cannot control what happens to it after that - other apps with clipboard access, clipboard-sync features (Windows Cloud Clipboard, Apple Universal Clipboard, etc.), or anyone with physical access to your device may read it. SoleKey attempts to clear copied values after a short timer when feasible, but cannot guarantee removal once the value has been pasted, synced, or cached elsewhere.</p>
 
 <h3>Autofill</h3>
 <p><em>Android only.</em></p>
@@ -236,8 +237,8 @@
     </tr>
     <tr>
       <td><code>api.mixpanel.com</code></td>
-      <td>Android only</td>
-      <td>Anonymous event + device data described in §2 above</td>
+      <td>Android &amp; web</td>
+      <td>Anonymous event + device data described in §2 above. Web events are sent with <code>ip=0</code> to disable server-side IP geolocation.</td>
       <td>Product analytics</td>
     </tr>
     <tr>
@@ -269,7 +270,7 @@
   <li>Does not display ads.</li>
   <li>Does not track web browsing, monitor app usage on your device, or read other apps' data.</li>
   <li>Does not collect biometric data, contacts, call logs, SMS, calendar, photos, files, or precise location.</li>
-  <li>The Chrome extension does not embed analytics, error reporting, or any third-party scripts in the extension code itself.</li>
+  <li>The Chrome extension does not embed error reporting, crash reporting, or any third-party scripts beyond the Mixpanel events described above. No remote-loaded code; the analytics call is a single <code>fetch()</code> to <code>api.mixpanel.com</code> from extension code.</li>
 </ul>
 
 <h2>5. Specific permissions explained</h2>
@@ -291,10 +292,12 @@
 <table>
   <thead><tr><th>Permission</th><th>Why</th></tr></thead>
   <tbody>
-    <tr><td><code>identity</code></td><td>Call <code>chrome.identity.getAuthToken</code> to obtain a Google Drive OAuth token.</td></tr>
-    <tr><td><code>storage</code></td><td>Persist the user-selected Drive file ID so the extension finds the right file on subsequent opens. No vault contents are stored.</td></tr>
+    <tr><td><code>identity</code></td><td>Call <code>chrome.identity.launchWebAuthFlow</code> to obtain a Google Drive OAuth token. (We use <code>launchWebAuthFlow</code> against a Web-application OAuth client, not <code>getAuthToken</code>, so account choice is independent of the Chrome profile's primary account.)</td></tr>
+    <tr><td><code>storage</code></td><td>Persist the user-selected Drive file ID, the analytics opt-out flag, and the locally generated analytics <code>distinct_id</code> in <code>chrome.storage.local</code>. No vault contents are stored.</td></tr>
     <tr><td><code>alarms</code></td><td>Schedule the auto-lock timer that wipes the decryption key after inactivity.</td></tr>
-    <tr><td><code>host_permissions</code>: <code>https://www.googleapis.com/*</code></td><td>Authenticated REST calls to Google Drive v3 to download the encrypted backup and read its metadata.</td></tr>
+    <tr><td><code>host_permissions</code>: <code>https://www.googleapis.com/drive/v3/*</code></td><td>Authenticated REST calls to Google Drive v3 to download the encrypted backup and read its metadata.</td></tr>
+    <tr><td><code>host_permissions</code>: <code>https://oauth2.googleapis.com/*</code></td><td>Revoke the OAuth token on sign-out / account switch.</td></tr>
+    <tr><td><code>host_permissions</code>: <code>https://api.mixpanel.com/*</code></td><td>Send anonymous usage events when analytics is enabled (default-on, opt-out from the sign-in screen).</td></tr>
     <tr><td><code>externally_connectable</code>: <code>https://reflections-dreams.github.io/*</code></td><td>Allow the hosted file-picker page to send the chosen file ID back to the extension over Chrome's internal extension messaging. Cannot be used to exfiltrate any other data.</td></tr>
     <tr><td>OAuth scope <code>drive.file</code></td><td>Read access to the single backup file the user picks via Google Picker. Does not grant access to any other file in the user's Drive.</td></tr>
   </tbody>
@@ -312,7 +315,7 @@
 <ul>
   <li><strong>Disable Drive backup</strong> at any time in the Android app's "Backup &amp; Sync" settings. Existing backups stay in your Drive until you delete them from <code>drive.google.com</code>.</li>
   <li><strong>Revoke Google access</strong> for either product at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. The next time you sign in, you will be re-prompted for consent.</li>
-  <li><strong>Opt out of analytics:</strong> the Android app provides a toggle in Settings → Privacy to disable Mixpanel event sending. Existing events sent prior to the toggle cannot be retroactively withdrawn except by request to the address below.</li>
+  <li><strong>Opt out of analytics:</strong> the Android app provides a toggle in Settings → Privacy, and the Chrome extension provides a toggle at the bottom of the sign-in screen ("Anonymous usage analytics: on · Turn off"). Existing events sent prior to the toggle cannot be retroactively withdrawn except by request to the address below.</li>
   <li><strong>Delete everything:</strong> uninstalling the Android app removes the local vault and analytics identifier. Uninstalling the Chrome extension removes the stored file ID. Deleting the encrypted backup from your Drive removes the cloud copy.</li>
   <li><strong>GDPR / CCPA data requests:</strong> because SoleKey does not link Mixpanel events to a real-world identity, we typically cannot identify "your" data without you providing your Mixpanel <code>distinct_id</code> (visible in the Android app's About → Diagnostics screen). Once provided, we can request Mixpanel to delete events associated with that ID.</li>
 </ul>
